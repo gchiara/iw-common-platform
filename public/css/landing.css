@@ -178,7 +178,7 @@ body {
   border-radius: 0px;
   border: none;
   color: #fff;
-  background: #000;
+  background: #3b94d0;
   padding: 5px 15px;
   font-size: 13px;
   font-weight: 600;
@@ -195,7 +195,7 @@ body {
 }
 
 .landing-btn:hover {
-  background: #3b94d0;
+  background: #000;
 }
 
 .landing-btn.yellow-btn {
