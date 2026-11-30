@@ -1,7 +1,7 @@
 <x-app-layout>
 <x-slot name="header">
     <h2 class="text-white leading-tight">
-        Integrity Watch Data Hub
+        DATASETS
     </h2>
     <div class="header-description">
     Welcome to the Integrity Watch Data hub: a central database containing every dataset collected, cleaned, and harmonised for our Integrity Watch platforms. You can sort directly by country, use the search function for specific type of data and directly download the full datasets. The datahub will be regularly updated with new datasets as they are published on their respective Integrity Watch platform. Our aim is to foster further research and better understanding into the use of data to foster political integrity, transparency, and accountability in public institutions. Should you have any questions or would like to share your thoughts, feel free to reach out to our dedicated teams: <a href="mailto:datahub@transparency.org">datahub@transparency.org</a>
@@ -13,6 +13,16 @@
 
 <div class="py-6">
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <!-- Text filter -->
+        <div class="filters-container text-filter-container">
+            <form action="/dashboard" class="block">
+                <input type="text" name="search_text" id="search_text" value="{{ $search_text ?? '' }}" placeholder="Search datasets..." />
+                <button type="submit" name="filter" value="true" formmethod="POST" class="btn-default btn-country-filter focus:outline-none focus:shadow-outline">
+                    Search
+                </button>
+                {{ csrf_field() }}
+            </form>
+        </div>
         <!-- Filters -->
         <div class="filters-container">
             @foreach($countries as $country)
@@ -31,9 +41,15 @@
             </form>
             @endforeach
             <form action="/dashboard" class="inline-block">
-                <button type="submit" name="filter" value="true" formmethod="POST" class="btn-default btn-country-filter btn-yellow focus:outline-none focus:shadow-outline">
+                @if($selected_country == '')
+                <button type="submit" name="filter" value="true" formmethod="POST" class="btn-default btn-country-filter active focus:outline-none focus:shadow-outline">
                     View All
                 </button>
+                @else
+                <button type="submit" name="filter" value="true" formmethod="POST" class="btn-default btn-country-filter focus:outline-none focus:shadow-outline">
+                    View All
+                </button>
+                @endif
                 {{ csrf_field() }}
             </form>
         </div>
@@ -42,6 +58,11 @@
             <div class="flex list-top-area">
                 @if($selected_country and $selected_country !== '')
                     <div class="list-title flex-auto text-2xl mb-4">Datasets - {{ $selected_country }}
+                        <div class="list-count-text">Datasets available: {{ $datasets_num }}</div>
+                    </div>
+                @elseif($search_text and $search_text !== '')
+                    <div class="list-title flex-auto text-2xl mb-4">Datasets containing
+                        <div class="list-count-text"><i>"{{ $search_text }}"</i></div>
                         <div class="list-count-text">Datasets available: {{ $datasets_num }}</div>
                     </div>
                 @else
@@ -65,13 +86,13 @@
             <table class="data-entry-table w-full text-md rounded mb-4">
                 <thead>
                     <tr class="border-b">
-                        <th class="text-left p-3 px-5">Dataset</th>
-                        <th class="text-left p-3 px-5">Country</th>
+                        <th class="text-left p-3 px-5">DATASET</th>
+                        <th class="text-left p-3 px-5">COUNTRY</th>
                         <th class="actions-column text-right p-3 px-5">
                             @if (auth()->user()->isAdmin() or auth()->user()->isEditor())
-                            Actions
+                            ACTIONS
                             @else
-                            Download
+                            DOWNLOAD
                             @endif
                         </th>
                         <th></th>
@@ -175,7 +196,7 @@
                 </div>
             </div>
             <!-- Pagination -->
-            @if($selected_country == '')
+            @if($selected_country == '' && $search_text == '')
             <div class="pagination-links-container">
                 {{ $datasets->links() }}
             </div>

@@ -18,7 +18,11 @@ nav.nav-main {
 }
 
 nav.nav-main .nav-logo {
-  max-height: 35px;
+  max-height: 40px;
+}
+
+nav.nav-main .nav-logo-datahub {
+  max-height: 30px;
 }
 
 nav.nav-main .nav-link {
@@ -37,9 +41,9 @@ nav.nav-main .nav-link:hover {
 }
 
 nav.nav-main a {
-  font-weight: 700;
+  font-weight: 800;
   transition: 0.4s all;
-  color: #333 !important;
+  color: #000 !important;
 }
 
 nav.nav-main a.active,
@@ -85,7 +89,7 @@ nav.nav-main a:hover {
 }
 
 .btn-default:hover {
-  background: #2c6495;
+  background: #000;
 }
 
 .btn-default.btn-red {
@@ -102,6 +106,14 @@ nav.nav-main a:hover {
 
 .btn-default.btn-yellow:hover {
   background: #c77a08;
+}
+
+.btn-default.btn-black {
+  background: #000;
+}
+
+.btn-default.btn-black:hover {
+  background: #000;
 }
 
 .btn-default.btn-large {
@@ -142,6 +154,22 @@ nav.nav-main a:hover {
   top: -1px;
 }
 
+.text-filter-container {
+  margin-bottom: 15px !important;
+}
+
+.text-filter-container input {
+  padding: 5px 15px;
+  width: 400px;
+  max-width: 50%;
+  border: 2px solid #000;
+  margin-right: 1px;
+}
+
+.text-filter-container button {
+  padding: 8px 10px !important;
+}
+
 @media screen and (max-width: 768px) {
   .list-top-area {
     display: block;
@@ -149,10 +177,12 @@ nav.nav-main a:hover {
 }
 
 .list-title {
+  font-weight: 600;
+  text-transform: uppercase;
   font-size: 24px;
   text-align: left;
   display: block;
-  color: #2c6495;
+  color: #000;
 }
 
 @media screen and (max-width: 768px) {
@@ -171,9 +201,11 @@ nav.nav-main a:hover {
 
 .list-count-text {
   font-size: 13px;
+  text-transform: none;
   text-align: left;
   display: block;
   color: #000;
+  margin-bottom: 10px;
 }
 
 .data-entry-table {
@@ -187,7 +219,8 @@ nav.nav-main a:hover {
 }
 
 .data-entry-table thead tr th {
-  color: #0c4475;
+  color: #000;
+  font-weight: 800;
 }
 
 .data-entry-table tbody tr {
@@ -205,7 +238,7 @@ nav.nav-main a:hover {
 
 .data-entry-title {
   font-weight: 600;
-  color: #0c4475;
+  color: #000;
 }
 
 .data-entry-type {
@@ -357,7 +390,7 @@ nav.nav-main a:hover {
 }
 
 .filters-container button.active {
-  background: #0c4475;
+  background: #000;
 }
 
 .admin-form input,
@@ -477,7 +510,7 @@ footer .footer-eu-funding .text {
 
 .auth-logo-container {
   text-align: center;
-  margin: 30px auto 50px auto;
+  margin: 30px auto 20px auto;
 }
 
 @media screen and (max-width: 768px) {
@@ -490,6 +523,7 @@ footer .footer-eu-funding .text {
   width: 400px;
   max-width: 80%;
   margin: auto;
+  margin-bottom: 10px;
 }
 
 .auth-logo-container .auth-logo-text {

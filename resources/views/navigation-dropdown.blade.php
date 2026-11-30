@@ -7,21 +7,21 @@
                 <div class="flex-shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
                         <!-- <x-jet-application-mark class="block h-9 w-auto" /> -->
-                        <img src="{{ asset('img/ti_logo_blue_small.png') }}" class="nav-logo" />
+                        <img src="{{ asset('img/datahub-logo-blue.png') }}" class="nav-logo nav-logo-datahub" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                     <x-jet-nav-link href="/">
-                        Home
+                        HOME
                     </x-jet-nav-link>
                     <x-jet-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                        Datasets
+                        DATASETS
                     </x-jet-nav-link>
                     @if (auth()->user()->isAdmin())
                     <x-jet-nav-link href="{{ route('admin') }}" :active="request()->routeIs('admin') || request()->routeIs('platforms-list') || request()->routeIs('users-list')">
-                        Admin Panel
+                        ADMIN PANEL
                     </x-jet-nav-link>
                     @endif
                 </div>
@@ -109,8 +109,23 @@
                         </form>
                     </x-slot>
                 </x-jet-dropdown>
+                <!-- Logo right main -->
+                <div class="flex-shrink-0 flex items-center sm:ml-10">
+                    <a href="{{ route('dashboard') }}">
+                        <!-- <x-jet-application-mark class="block h-9 w-auto" /> -->
+                        <img src="{{ asset('img/ti_eu_logo_blue.png') }}" class="nav-logo" />
+                    </a>
+                </div>
             </div>
-
+            <!-- Logo Right Mobile -->
+            <div class="flex sm:hidden">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="{{ route('dashboard') }}">
+                        <!-- <x-jet-application-mark class="block h-9 w-auto" /> -->
+                        <img src="{{ asset('img/ti_eu_logo_blue.png') }}" class="nav-logo" />
+                    </a>
+                </div>
+            </div>
             <!-- Hamburger -->
             <div class="-mr-2 flex items-center sm:hidden">
                 <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">

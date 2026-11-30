@@ -23,14 +23,24 @@ class DatasetsController extends Controller
             }
         }
         $selected_country = '';
+        $search_text = '';
         if($request->method() == 'POST' && $request->filter && $request->country ) {
             $datasets = Dataset::where('country', $request->country)->get();
             $datasets_num = count($datasets);
             $selected_country = $request->country;
-    	} else {
+    	} elseif($request->method() == 'POST' && $request->filter && $request->search_text) {
+            $request->validate([
+                'search_text' => 'nullable|string|max:1000',
+            ]);
+            $search_text = strip_tags(trim($request->input('search_text', '')));
+            $datasets = Dataset::where('title', 'LIKE', '%' . $search_text . '%')
+                ->orWhere('description', 'LIKE', '%' . $search_text . '%')
+                ->get();
+            $datasets_num = count($datasets);
+        } else {
             $datasets = Dataset::paginate(10);
         }
-        return view('dashboard', compact('datasets','countries','selected_country', 'datasets_num'));
+        return view('dashboard', compact('datasets','countries','selected_country','datasets_num','search_text'));
     }
 
     public function filter()

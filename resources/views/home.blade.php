@@ -46,7 +46,7 @@
             <div class="top-nav">
                 <div class="grid grid-cols-2">
                     <div class="top-nav-left">
-                        <img src="{{ asset('img/ti_logo.png') }}" class="nav-logo" />
+                        <img src="{{ asset('img/datahub-logo-white.png') }}" class="nav-logo" />
                     </div>
                     <div class="top-nav-right">
                         @if (Route::has('login'))
@@ -59,15 +59,19 @@
                                         <a href="{{ route('register') }}" class="ml-4 text-sm text-white">Register</a>
                                     @endif
                                 @endauth
+                                <img src="{{ asset('img/ti_eu_logo_white.png') }}" class="nav-logo-right" />
                             </div>
+                        @else
+                            <img src="{{ asset('img/ti_eu_logo_white.png') }}" class="nav-logo-right" />
                         @endif
                     </div>
                 </div>
             </div>
             <!-- INFO AREA -->
             <div class="landing-info-area">
-                <h1>Integrity Watch</h1>
-                <h2>Welcome to the Integrity Watch <span class="yellow-text">DataHub!</span></h2>
+                <!-- <h1>Integrity Watch</h1> -->
+                <!-- <h2>Welcome to the Integrity Watch <span class="yellow-text">DataHub!</span></h2> -->
+                <img src="{{ asset('img/datahub-logo-white.png') }}" class="landing-title-img" />
                 <div class="description-text">
                     <p>Integrity Watch is a set of user-friendly online tools that allow citizens, journalists, and civil society to monitor political integrity in their institutions. For this purpose, data on lobby meetings, financial interests of public officials, political finance and public procurement that is often scattered and difficult to access is collected, harmonised, and made easily available.</p> 
                     <p>The platforms allow you to search, rank and filter the information in an intuitive way. Thereby Integrity Watch contributes to increasing transparency, integrity, and equality of access to decision-making and to monitor for potential conflicts of interest, undue influence or even corruption.</p>
@@ -76,12 +80,12 @@
                 <div class="landing-info-btn">
                     @if (Route::has('login'))
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="landing-btn yellow-btn">View the datasets <i class="fas fa-chevron-right"></i></a>
+                            <a href="{{ url('/dashboard') }}" class="landing-btn black-btn">View the datasets <i class="fas fa-chevron-right"></i></a>
                         @else
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="landing-btn yellow-btn">Register <i class="fas fa-chevron-right"></i></a>
+                                <a href="{{ route('register') }}" class="landing-btn black-btn">Register <i class="fas fa-chevron-right"></i></a>
                             @else
-                                <a href="{{ route('login') }}" class="landing-btn yellow-btn">Login <i class="fas fa-chevron-right"></i></a>
+                                <a href="{{ route('login') }}" class="landing-btn black-btn">Login <i class="fas fa-chevron-right"></i></a>
                             @endif
                         @endauth
                     @endif
